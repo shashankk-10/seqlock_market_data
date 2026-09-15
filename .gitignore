@@ -1,0 +1,8 @@
+build/
+cmake-build-*/
+.idea/
+.vscode/
+.DS_Store
+*.o
+/benchmark
+/market_data_demo
