@@ -1,21 +1,18 @@
-/**
- * @file seqlock.hpp
- * @brief High-performance Seqlock implementation for HFT market data distribution
- *
- * INTERVIEW TALKING POINTS:
- * 1. Seqlock is ideal for single-writer, multiple-reader scenarios (market data fanout)
- * 2. Writer NEVER blocks - critical for latency-sensitive feed handlers
- * 3. Readers take responsibility for consistency checking (optimistic concurrency)
- * 4. Zero memory bus locks on the write path (no CAS/RMW operations)
- *
- * WHY HFT FIRMS USE SEQLOCKS:
- * - Feed handler receives market data updates at extremely high rates
- * - Multiple strategy threads need to read the latest quotes
- * - Blocking the feed handler on ANY reader is unacceptable
- * - Reader starvation is acceptable (strategies can skip stale data)
- *
- * REFERENCE: rigtorp/Seqlock (MIT License) - https://github.com/rigtorp/Seqlock
- */
+// Seqlock: one writer, many readers, writer never waits.
+//
+// The writer bumps a sequence counter to an odd value, writes, and bumps it to
+// even again. A reader takes the counter, copies, takes it again, and keeps the
+// copy only if the two agree and were even. So the reader does the consistency
+// work and the writer pays nothing for however many readers exist, which is the
+// property that matters for a market data fanout: a slow strategy thread must
+// not be able to hold up the feed.
+//
+// The cost is that readers can starve under a saturating writer, and that stale
+// data is impossible by construction but a *missed update* is not. Both are the
+// right trade when a consumer only ever wants the latest quote.
+//
+// Structure follows the well-known form documented in Linux's seqlock.h and in
+// rigtorp/Seqlock; the memory ordering below is the part worth reading.
 
 #pragma once
 
@@ -25,23 +22,15 @@
 
 namespace hft {
 
-/**
- * Cache line size - used to prevent false sharing
- *
- * INTERVIEW TALKING POINT:
- * Modern x86 CPUs have 64-byte cache lines. When two threads access
- * different variables that happen to be on the same cache line, the
- * CPU's cache coherency protocol (MESI/MESIF) causes "false sharing" -
- * the cache line bounces between cores even though there's no true sharing.
- *
- * We use 128 bytes (2 cache lines) as a conservative padding because:
- * 1. Some CPUs have 128-byte cache lines (Apple M1)
- * 2. Hardware prefetchers may pull adjacent cache lines
- * 3. C++17 provides std::hardware_destructive_interference_size but
- *    it's not constexpr in all implementations
- */
-    inline constexpr std::size_t kCacheLineSize = 64;
-    inline constexpr std::size_t kFalseSharingRange = 128;
+// 128, not 64, and not std::hardware_destructive_interference_size.
+//
+// This M1 reports hw.cachelinesize = 128, while libc++ here defines
+// hardware_destructive_interference_size as 64. Trusting the library constant
+// would leave the sequence counter sharing a line with the payload on the exact
+// machine the benchmarks run on. 128 also covers the adjacent-line prefetcher
+// on x86, which can pull the neighbouring line into the same coherence traffic
+// even where the line itself is 64.
+inline constexpr std::size_t kFalseSharingRange = 128;
 
 /**
  * @brief High-performance Seqlock for single-writer, multiple-reader scenarios
@@ -211,15 +200,9 @@ namespace hft {
             return seq0 == seq1;
         }
 
-        /**
-         * @brief Get current sequence number (for debugging/monitoring)
-         *
-         * INTERVIEW TALKING POINT:
-         * Sequence number can be used to detect:
-         * - How many writes have occurred (seq / 2)
-         * - Whether a write is in progress (seq & 1)
-         * - Whether data has changed since last read (compare sequences)
-         */
+        // seq/2 is the number of completed writes and seq&1 says a write is in
+        // flight, so a reader can also use this to tell "unchanged since I last
+        // looked" from "changed and I missed it".
         [[nodiscard]] std::size_t sequence() const noexcept {
             return sequence_.load(std::memory_order_acquire);
         }
@@ -245,33 +228,11 @@ namespace hft {
         char padding_after_[kPaddingAfter > 0 ? kPaddingAfter : 1];
     };
 
-/**
- * INTERVIEW DISCUSSION: atomic_thread_fence vs atomic_signal_fence
- *
- * atomic_signal_fence:
- * - Only prevents COMPILER reordering
- * - Does NOT emit CPU memory barrier instructions
- * - Sufficient on x86/x64 in theory due to strong memory model (TSO)
- * - Zero runtime cost - just constrains the optimizer
- * - BUT: May not work correctly in virtualized environments or with
- *        aggressive compiler optimizations
- *
- * atomic_thread_fence:
- * - Prevents both compiler AND CPU reordering
- * - Emits actual CPU instructions (mfence on x86, dmb on ARM, etc.)
- * - Works correctly on ALL architectures and environments
- * - Has measurable runtime cost (~5-20ns on x86)
- *
- * WHY WE USE thread_fence (not signal_fence):
- * 1. Correctness is more important than micro-optimization
- * 2. Works in VMs, WSL, containers, and all environments
- * 3. Works on ARM (AWS Graviton) not just x86
- * 4. The cost (~10ns) is still acceptable for HFT
- * 5. signal_fence has subtle correctness issues in practice
- *
- * NOTE: Some implementations (like rigtorp/Seqlock) use signal_fence
- * for maximum performance on native x86, but thread_fence is safer
- * for a portfolio project that needs to work everywhere.
- */
+// On atomic_thread_fence vs atomic_signal_fence here:
+// signal_fence constrains only the compiler and emits nothing, which is enough
+// on x86's TSO but not on ARM, where the store to value_ really can become
+// visible after the store to sequence_. Since this is built and measured on an
+// M1, thread_fence is the correct one rather than the cautious one.
+
 
 } // namespace hft

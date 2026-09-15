@@ -1,16 +1,14 @@
-/**
- * @file benchmark.cpp
- * @brief Detailed latency benchmarks for seqlock market data publisher
- *
- * INTERVIEW TALKING POINTS:
- * 1. How to measure latency in HFT systems
- * 2. Why we care about p99/p99.9, not just average
- * 3. RDTSC vs chrono for timing
- * 4. Impact of contention on reader latency
- *
- * COMPILE:
- *   g++ -std=c++17 -O3 -pthread -march=native -o benchmark benchmarks/benchmark.cpp
- */
+// Latency benchmarks for the seqlock publisher.
+//
+// Caveat that applies to every per-operation figure below: on an Apple M1 the
+// steady_clock tick is 41.667 ns and a read costs about 21 ns, so anything
+// faster than roughly 80 ns cannot be resolved one operation at a time and the
+// percentiles degenerate into multiples of the tick. Reader retry rate and
+// torn-read counts are the numbers from this file that mean something on this
+// machine; treat the latency percentiles as an upper bound only.
+//
+// Build:
+//   g++ -std=c++17 -O3 -pthread -march=native -o benchmark benchmarks/benchmark.cpp
 
 #include "../include/seqlock.hpp"
 #include "../include/market_data_types.hpp"

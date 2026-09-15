@@ -1,13 +1,13 @@
-/**
- * @file market_data_types.hpp
- * @brief Market data structures optimized for seqlock distribution
- *
- * INTERVIEW TALKING POINTS:
- * 1. Fixed-point arithmetic for prices (no floating-point jitter)
- * 2. Cache-line-aware structure layout
- * 3. Packed structures to minimize copy overhead
- * 4. Timestamp handling for latency measurement
- */
+// Payload types for the seqlock.
+//
+// Everything here has to stay trivially copyable: a seqlock reader copies the
+// payload while the writer may be mid-write, then throws the copy away if the
+// sequence moved. That is only safe if the copy cannot run a constructor, take
+// a lock or touch a pointer, so the static_assert in seqlock.hpp is the real
+// constraint on what can go in this file.
+//
+// Prices are integer ticks rather than doubles, so that equality means equality
+// and there is no rounding to reason about on the compare path.
 
 #pragma once
 

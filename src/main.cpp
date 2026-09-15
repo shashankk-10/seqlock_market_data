@@ -432,8 +432,8 @@ int main() {
     std::cout << "  sizeof(Quote): " << sizeof(Quote) << " bytes\n";
     std::cout << "  sizeof(Trade): " << sizeof(Trade) << " bytes\n";
     std::cout << "  sizeof(Seqlock<Quote>): " << sizeof(Seqlock<Quote>) << " bytes\n";
-    std::cout << "  Cache line size: " << kCacheLineSize << " bytes\n";
     std::cout << "  False sharing padding: " << kFalseSharingRange << " bytes\n";
+    std::cout << "  alignof(Seqlock<Quote>): " << alignof(Seqlock<Quote>) << " bytes\n";
 
     // Run tests
     test_seqlock_basic();
