@@ -1,0 +1,390 @@
+=== run 1
+========================================
+ Seqlock Latency Benchmarks            
+========================================
+
+Estimating timer rate...
+Timer ticks per ns: 1.00
+
+Structure sizes:
+  Quote: 64 bytes
+  Seqlock<Quote>: 384 bytes
+
+=== Write Latency Benchmark ===
+
+Write Latency (no contention):
+  Min:         0.0 ns
+  Mean:       21.3 ns
+  p50:        41.0 ns
+  p90:        42.0 ns
+  p99:        42.0 ns
+  p99.9:      83.0 ns
+  Max:     20125.0 ns
+  Stddev:     38.2 ns
+
+=== Read Latency Benchmark (No Contention) ===
+
+Read Latency (no contention):
+  Min:         0.0 ns
+  Mean:       21.8 ns
+  p50:        41.0 ns
+  p90:        42.0 ns
+  p99:        42.0 ns
+  p99.9:      83.0 ns
+  Max:      8084.0 ns
+  Stddev:     24.2 ns
+
+=== Read Latency Under Write Contention ===
+
+Read Latency (under contention):
+  Min:         0.0 ns
+  Mean:      229.5 ns
+  p50:        84.0 ns
+  p90:       125.0 ns
+  p99:       167.0 ns
+  p99.9:     416.0 ns
+  Max:    4853127.0 ns
+  Stddev:  16152.7 ns
+
+Retry Statistics:
+  Total retries: 5082936
+  Max retries:   25593
+  Reads with retry: 935992 (93.6%)
+  Writer updates: 4382797
+
+=== Multi-Reader Benchmark (4 readers) ===
+
+Aggregated Read Latency:
+  Min:         0.0 ns
+  Mean:       82.2 ns
+  p50:        42.0 ns
+  p90:       167.0 ns
+  p99:       292.0 ns
+  p99.9:     417.0 ns
+  Max:    1447500.6 ns
+  Stddev:   2297.0 ns
+
+=== Multi-Reader Benchmark (8 readers) ===
+
+Aggregated Read Latency:
+  Min:         0.0 ns
+  Mean:      114.7 ns
+  p50:        42.0 ns
+  p90:       208.0 ns
+  p99:       375.0 ns
+  p99.9:     500.0 ns
+  Max:    6142877.5 ns
+  Stddev:  11164.1 ns
+
+=== Seqlock vs Mutex Comparison ===
+
+Seqlock Write:
+  Min:         0.0 ns
+  Mean:       20.8 ns
+  p50:         0.0 ns
+  p90:        42.0 ns
+  p99:        42.0 ns
+  p99.9:      42.0 ns
+  Max:       125.0 ns
+  Stddev:     20.9 ns
+
+Mutex Write:
+  Min:         0.0 ns
+  Mean:       24.4 ns
+  p50:        41.0 ns
+  p90:        42.0 ns
+  p99:        42.0 ns
+  p99.9:      42.0 ns
+  Max:      3375.0 ns
+  Stddev:     23.2 ns
+
+Seqlock Read:
+  Min:         0.0 ns
+  Mean:       22.0 ns
+  p50:        41.0 ns
+  p90:        42.0 ns
+  p99:        42.0 ns
+  p99.9:      83.0 ns
+  Max:     15209.0 ns
+  Stddev:     75.3 ns
+
+Mutex Read:
+  Min:         0.0 ns
+  Mean:       23.9 ns
+  p50:        41.0 ns
+  p90:        42.0 ns
+  p99:        42.0 ns
+  p99.9:      83.0 ns
+  Max:       333.0 ns
+  Stddev:     20.9 ns
+
+=== Cost Per Operation (batch-timed, single thread, best of 5) ===
+  rdtsc() call:   17.02 ns
+  Seqlock write:   8.17 ns
+  Seqlock read:    2.78 ns
+  Mutex write:    10.00 ns
+  Mutex read:      9.95 ns
+
+========================================
+ Benchmarks Complete                   
+========================================
+=== run 2
+========================================
+ Seqlock Latency Benchmarks            
+========================================
+
+Estimating timer rate...
+Timer ticks per ns: 1.00
+
+Structure sizes:
+  Quote: 64 bytes
+  Seqlock<Quote>: 384 bytes
+
+=== Write Latency Benchmark ===
+
+Write Latency (no contention):
+  Min:         0.0 ns
+  Mean:       27.5 ns
+  p50:        41.0 ns
+  p90:        42.0 ns
+  p99:        42.0 ns
+  p99.9:     125.0 ns
+  Max:     81292.0 ns
+  Stddev:    334.1 ns
+
+=== Read Latency Benchmark (No Contention) ===
+
+Read Latency (no contention):
+  Min:         0.0 ns
+  Mean:       21.9 ns
+  p50:        41.0 ns
+  p90:        42.0 ns
+  p99:        42.0 ns
+  p99.9:     208.0 ns
+  Max:     12209.0 ns
+  Stddev:     26.8 ns
+
+=== Read Latency Under Write Contention ===
+
+Read Latency (under contention):
+  Min:         0.0 ns
+  Mean:      211.0 ns
+  p50:       125.0 ns
+  p90:       125.0 ns
+  p99:       125.0 ns
+  p99.9:     250.0 ns
+  Max:    4392373.2 ns
+  Stddev:  13646.8 ns
+
+Retry Statistics:
+  Total retries: 2904970
+  Max retries:   6947
+  Reads with retry: 968931 (96.9%)
+  Writer updates: 3920890
+
+=== Multi-Reader Benchmark (4 readers) ===
+
+Aggregated Read Latency:
+  Min:         0.0 ns
+  Mean:       89.2 ns
+  p50:        42.0 ns
+  p90:       209.0 ns
+  p99:       334.0 ns
+  p99.9:     500.0 ns
+  Max:    104792.0 ns
+  Stddev:    266.9 ns
+
+=== Multi-Reader Benchmark (8 readers) ===
+
+Aggregated Read Latency:
+  Min:         0.0 ns
+  Mean:      126.8 ns
+  p50:        83.0 ns
+  p90:       250.0 ns
+  p99:       500.0 ns
+  p99.9:     667.0 ns
+  Max:    4537456.1 ns
+  Stddev:   6849.4 ns
+
+=== Seqlock vs Mutex Comparison ===
+
+Seqlock Write:
+  Min:         0.0 ns
+  Mean:       21.8 ns
+  p50:        41.0 ns
+  p90:        42.0 ns
+  p99:        42.0 ns
+  p99.9:      42.0 ns
+  Max:      2333.0 ns
+  Stddev:     22.2 ns
+
+Mutex Write:
+  Min:         0.0 ns
+  Mean:       24.6 ns
+  p50:        41.0 ns
+  p90:        42.0 ns
+  p99:        42.0 ns
+  p99.9:      42.0 ns
+  Max:      3791.0 ns
+  Stddev:     24.2 ns
+
+Seqlock Read:
+  Min:         0.0 ns
+  Mean:       21.5 ns
+  p50:        41.0 ns
+  p90:        42.0 ns
+  p99:        42.0 ns
+  p99.9:      84.0 ns
+  Max:       208.0 ns
+  Stddev:     21.2 ns
+
+Mutex Read:
+  Min:         0.0 ns
+  Mean:       26.8 ns
+  p50:        41.0 ns
+  p90:        42.0 ns
+  p99:        42.0 ns
+  p99.9:      83.0 ns
+  Max:     16500.0 ns
+  Stddev:     55.8 ns
+
+=== Cost Per Operation (batch-timed, single thread, best of 5) ===
+  rdtsc() call:   17.30 ns
+  Seqlock write:   8.26 ns
+  Seqlock read:    2.83 ns
+  Mutex write:     9.86 ns
+  Mutex read:     10.06 ns
+
+========================================
+ Benchmarks Complete                   
+========================================
+=== run 3
+========================================
+ Seqlock Latency Benchmarks            
+========================================
+
+Estimating timer rate...
+Timer ticks per ns: 1.00
+
+Structure sizes:
+  Quote: 64 bytes
+  Seqlock<Quote>: 384 bytes
+
+=== Write Latency Benchmark ===
+
+Write Latency (no contention):
+  Min:         0.0 ns
+  Mean:       22.8 ns
+  p50:        41.0 ns
+  p90:        42.0 ns
+  p99:        42.0 ns
+  p99.9:      42.0 ns
+  Max:     19583.0 ns
+  Stddev:     48.5 ns
+
+=== Read Latency Benchmark (No Contention) ===
+
+Read Latency (no contention):
+  Min:         0.0 ns
+  Mean:       22.7 ns
+  p50:        41.0 ns
+  p90:        42.0 ns
+  p99:        42.0 ns
+  p99.9:      42.0 ns
+  Max:     25542.0 ns
+  Stddev:     82.6 ns
+
+=== Read Latency Under Write Contention ===
+
+Read Latency (under contention):
+  Min:         0.0 ns
+  Mean:      377.3 ns
+  p50:        84.0 ns
+  p90:       125.0 ns
+  p99:       125.0 ns
+  p99.9:     375.0 ns
+  Max:    7308246.9 ns
+  Stddev:  23457.2 ns
+
+Retry Statistics:
+  Total retries: 4605019
+  Max retries:   365
+  Reads with retry: 946772 (94.7%)
+  Writer updates: 6219368
+
+=== Multi-Reader Benchmark (4 readers) ===
+
+Aggregated Read Latency:
+  Min:         0.0 ns
+  Mean:       73.2 ns
+  p50:        42.0 ns
+  p90:       167.0 ns
+  p99:       375.0 ns
+  p99.9:     500.0 ns
+  Max:    165082.9 ns
+  Stddev:    322.7 ns
+
+=== Multi-Reader Benchmark (8 readers) ===
+
+Aggregated Read Latency:
+  Min:         0.0 ns
+  Mean:      104.0 ns
+  p50:        83.0 ns
+  p90:       167.0 ns
+  p99:       375.0 ns
+  p99.9:     542.0 ns
+  Max:    4341789.2 ns
+  Stddev:   6061.9 ns
+
+=== Seqlock vs Mutex Comparison ===
+
+Seqlock Write:
+  Min:         0.0 ns
+  Mean:       21.4 ns
+  p50:        41.0 ns
+  p90:        42.0 ns
+  p99:        42.0 ns
+  p99.9:     125.0 ns
+  Max:       291.0 ns
+  Stddev:     21.3 ns
+
+Mutex Write:
+  Min:         0.0 ns
+  Mean:       24.7 ns
+  p50:        41.0 ns
+  p90:        42.0 ns
+  p99:        42.0 ns
+  p99.9:      42.0 ns
+  Max:      9916.0 ns
+  Stddev:     37.5 ns
+
+Seqlock Read:
+  Min:         0.0 ns
+  Mean:       21.6 ns
+  p50:        41.0 ns
+  p90:        42.0 ns
+  p99:        42.0 ns
+  p99.9:      83.0 ns
+  Max:       208.0 ns
+  Stddev:     21.1 ns
+
+Mutex Read:
+  Min:         0.0 ns
+  Mean:       24.5 ns
+  p50:        41.0 ns
+  p90:        42.0 ns
+  p99:        42.0 ns
+  p99.9:      42.0 ns
+  Max:       167.0 ns
+  Stddev:     20.6 ns
+
+=== Cost Per Operation (batch-timed, single thread, best of 5) ===
+  rdtsc() call:   17.38 ns
+  Seqlock write:   8.18 ns
+  Seqlock read:    2.78 ns
+  Mutex write:    10.04 ns
+  Mutex read:      9.82 ns
+
+========================================
+ Benchmarks Complete                   
+========================================

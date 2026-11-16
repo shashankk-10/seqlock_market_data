@@ -1,0 +1,8 @@
+initial state
+store then load
+trade and depth payloads
+publisher slots
+one writer, 3 readers, 5000000 writes
+  load():     7601057 copies, 7594171 while the writer ran, 0 torn, 0 out of order
+  try_load(): 7540558 accepted, 0 of them torn; 17659 rejected copies were torn (the control)
+all checks passed
