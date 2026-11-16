@@ -25,11 +25,13 @@ namespace hft {
 // 128, not 64, and not std::hardware_destructive_interference_size.
 //
 // This M1 reports hw.cachelinesize = 128, while libc++ here defines
-// hardware_destructive_interference_size as 64. Trusting the library constant
-// would leave the sequence counter sharing a line with the payload on the exact
-// machine the benchmarks run on. 128 also covers the adjacent-line prefetcher
-// on x86, which can pull the neighbouring line into the same coherence traffic
-// even where the line itself is 64.
+// hardware_destructive_interference_size as 64. Padding by 128 keeps whatever
+// sits next to a Seqlock in memory off the 128 B line that holds its counter,
+// so a neighbour's writes do not slow its readers. With a 64 B Quote the
+// counter and the payload share that one line, so a read moves one line. 128
+// also covers the adjacent-line prefetcher on x86, which can pull the
+// neighbouring line into the same coherence traffic even where the line itself
+// is 64.
 inline constexpr std::size_t kFalseSharingRange = 128;
 
 /**
